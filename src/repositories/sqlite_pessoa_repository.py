@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import contextmanager
 from typing import List, Optional
 
 from src.models.pessoa import Pessoa
@@ -17,8 +18,15 @@ class SqlitePessoaRepository(PessoaRepository):
                 telefone TEXT,
                 data_nascimento TEXT)""")
 
+    @contextmanager
     def _conn(self):
-        return sqlite3.connect(self._caminho)
+        """Abre a conexão, confirma (commit) as alterações e sempre fecha no final."""
+        conexao = sqlite3.connect(self._caminho)
+        try:
+            with conexao:  # commit se der certo, rollback se der erro
+                yield conexao
+        finally:
+            conexao.close()  # fecha o arquivo (necessário no Windows)
 
     @staticmethod
     def _para_pessoa(l) -> Pessoa:
