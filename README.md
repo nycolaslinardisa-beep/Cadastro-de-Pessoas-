@@ -9,7 +9,10 @@ Trabalho N3. Sistema web de cadastro de pessoas (CRUD) organizado em MVC, com pa
 
 ## Tema
 
-Cadastro de pessoas.
+**Tema 11 – Rastreabilidade de requisitos e decisões arquiteturais (ADR)**, aplicado ao sistema Cadastro de Pessoas.
+
+- Matriz requisitos × decisões × componentes × testes: [`docs/rastreabilidade.md`](docs/rastreabilidade.md) (13 requisitos).
+- Decisões arquiteturais (5 ADRs): [`docs/adr/`](docs/adr/).
 
 ## Descrição
 
@@ -42,7 +45,7 @@ Princípios SOLID aplicados:
 - **I**: a interface do repositório contém apenas as operações usadas.
 - **D**: `PessoaService` depende da abstração `PessoaRepository`, e o controller depende do serviço, ambos recebidos por injeção.
 
-Os diagramas (classes, camadas, sequência e caso de uso) estão em [`docs/diagramas.md`](docs/diagramas.md), em Mermaid, renderizado automaticamente pelo GitHub.
+Os diagramas (classes, camadas, sequência e caso de uso) estão em [`docs/diagramas.md`](docs/diagramas.md), em Mermaid, renderizado automaticamente pelo GitHub. O diagrama de rastreabilidade está em [`docs/rastreabilidade.md`](docs/rastreabilidade.md).
 
 ## Ferramentas de IA utilizadas
 
@@ -53,8 +56,8 @@ Os diagramas (classes, camadas, sequência e caso de uso) estão em [`docs/diagr
 Requisitos: Python 3.10 ou superior.
 
 ```bash
-git clone <URL-DO-REPOSITORIO>
-cd cadastro-pessoas
+git clone https://github.com/nycolaslinardisa-beep/Cadastro-de-Pessoas-.git
+cd Cadastro-de-Pessoas-
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -70,3 +73,5 @@ CPF válido para teste: `529.982.247-25`.
 ```bash
 python -m unittest -v
 ```
+
+São 9 testes; cada um está ligado a um ou mais requisitos na matriz de rastreabilidade.
